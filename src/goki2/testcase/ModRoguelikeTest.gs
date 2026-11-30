@@ -238,7 +238,7 @@
 @eval exp="f.label = '*go_back_init'"
 
 ; ゲーム開始
-*label|テストダンジョン
+*force_store|テストダンジョン
 @roguelike show
 @wait_roguelike_show
 @roguelike start
@@ -261,7 +261,7 @@
 
 @roguelike_character id=player add_item=ドラゴンキラー correction_value=2
 
-*label|初期部屋
+*force_store|初期部屋
 @roguelike_save
 
 @roguelike show
@@ -282,7 +282,7 @@
 @roguelike_option x=2 y=1 stairs_down
 @roguelike_map_event x=0 y=2 target=*2nd_room
 
-*label|初期部屋
+*force_store|初期部屋
 @roguelike_save
 
 @roguelike show
@@ -307,7 +307,7 @@
 
 @roguelike_character id=player add_item=ドラゴンキラー correction_value=2
 
-*label|初期部屋
+*force_store|初期部屋
 @roguelike_save
 
 @roguelike show
@@ -328,7 +328,7 @@
 @roguelike_option x=2 y=1 stairs_down
 @roguelike_map_event x=0 y=2 target=*2nd_room
 
-*label|初期部屋
+*force_store|初期部屋
 @roguelike_save
 
 @roguelike show
@@ -350,7 +350,7 @@
 ; 宝箱を持ち帰った実績があれば第二ダンジョンを解放する
 @roguelike_has_key_item name=宝箱 target=*2nd_dungeon
 
-*label|初期部屋
+*force_store|初期部屋
 @roguelike show
 @wait_roguelike_show
 @roguelike start
@@ -359,7 +359,7 @@
 *2nd_dungeon
 @roguelike_character id=guide name=案内員 x=2 y=1 target=*guide
 
-*label|初期部屋
+*force_store|初期部屋
 @roguelike show
 @wait_roguelike_show
 @roguelike start
@@ -399,7 +399,7 @@
 
 @roguelike next_floor
 
-*label|不思議のダンジョン
+*force_store|不思議のダンジョン
 @roguelike show
 @wait_roguelike_show
 @roguelike start
@@ -501,7 +501,7 @@
 @roguelike_character id=player x=1 y=2
 @roguelike_option x=2 y=1 stairs_down
 
-*label|初期部屋
+*force_store|初期部屋
 @roguelike_save
 
 @roguelike show
