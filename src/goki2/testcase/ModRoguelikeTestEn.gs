@@ -119,7 +119,7 @@
 @roguelike_item_menu storage=RoguelikeItemMenuBack.png left=300 top=80 margin_left=50 margin_top=40 margin_right=50
 @roguelike_item_menu button_body_opacity=0 button_caption_color=0xFFFFFF
 @roguelike_item_menu price_body_opacity=0 price_caption_color=0xFF0000
-@roguelike_item_menu equip_icon_storage=RoguelikeStatusEquip.png curse_icon_storage=RoguelikeStatusCurse.png
+@roguelike_item_menu equip_icon_storage=RoguelikeStatusEquip.png curse_icon_storage=RoguelikeStatusCurse.png protection_icon_storage=RoguelikeStatusProtection.png
 
 ; Item submenu
 @roguelike_item_sub_menu storage=RoguelikeItemSubMenuBack.png left=680 top=100 margin_left=20 margin_top=20
@@ -216,7 +216,7 @@
 @roguelike_character id=player add_item=鉄の盾 equip
 ;@roguelike_character id=player add_item=鑑定の巻物
 ;@roguelike_character id=player add_item=ダメージ罠設置
-@roguelike_character id=player add_item=敵増殖の罠設置
+@roguelike_character id=player add_item=劣化しない巻物
 ;@roguelike_character id=player add_item=混乱の杖 correction_value=10
 @roguelike_character id=player add_item=即死の杖 correction_value=5
 ;@roguelike_character id=player add_item=イオナズンの巻物
@@ -238,7 +238,7 @@
 @eval exp="f.label = '*go_back_init'"
 
 ; Start the game
-*label|TestDungeon
+*force_store|TestDungeon
 @roguelike show
 @wait_roguelike_show
 @roguelike start
@@ -261,7 +261,7 @@
 
 @roguelike_character id=player add_item=ドラゴンキラー correction_value=2
 
-*label|InitialRoom
+*force_store|InitialRoom
 @roguelike_save
 
 @roguelike show
@@ -282,7 +282,7 @@
 @roguelike_option x=2 y=1 stairs_down
 @roguelike_map_event x=0 y=2 target=*2nd_room
 
-*label|InitialRoom
+*force_store|InitialRoom
 @roguelike_save
 
 @roguelike show
@@ -307,7 +307,7 @@
 
 @roguelike_character id=player add_item=ドラゴンキラー correction_value=2
 
-*label|InitialRoom
+*force_store|InitialRoom
 @roguelike_save
 
 @roguelike show
@@ -328,7 +328,7 @@
 @roguelike_option x=2 y=1 stairs_down
 @roguelike_map_event x=0 y=2 target=*2nd_room
 
-*label|InitialRoom
+*force_store|InitialRoom
 @roguelike_save
 
 @roguelike show
@@ -350,7 +350,7 @@
 ; Unlock the second dungeon if the player has returned with the treasure chest
 @roguelike_has_key_item name=宝箱 target=*2nd_dungeon
 
-*label|InitialRoom
+*force_store|InitialRoom
 @roguelike show
 @wait_roguelike_show
 @roguelike start
@@ -359,7 +359,7 @@
 *2nd_dungeon
 @roguelike_character id=guide name=案内員 x=2 y=1 target=*guide
 
-*label|InitialRoom
+*force_store|InitialRoom
 @roguelike show
 @wait_roguelike_show
 @roguelike start
@@ -399,7 +399,7 @@
 
 @roguelike next_floor
 
-*label|MysteryDungeon
+*force_store|MysteryDungeon
 @roguelike show
 @wait_roguelike_show
 @roguelike start
@@ -501,7 +501,7 @@
 @roguelike_character id=player x=1 y=2
 @roguelike_option x=2 y=1 stairs_down
 
-*label|InitialRoom
+*force_store|InitialRoom
 @roguelike_save
 
 @roguelike show
