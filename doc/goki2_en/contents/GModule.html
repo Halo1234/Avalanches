@@ -183,10 +183,11 @@ container.callHandler("onEvent", param1, param2, ...);<br />
 <tr><td class="taglisteven"><span class="taglistlink"><a class="jump" href="#onReadingMessageSpeedConfigChanged">onReadingMessageSpeedConfigChanged</a></span></td><td class="taglisteven">Event when read message speed is changed</td></tr>
 <tr><td class="taglistodd"><span class="taglistlink"><a class="jump" href="#onPlayMemory">onPlayMemory</a></span></td><td class="taglistodd">Event when memory is played</td></tr>
 <tr><td class="taglisteven"><span class="taglistlink"><a class="jump" href="#onEndMemory">onEndMemory</a></span></td><td class="taglisteven">Event when reminiscence playback ends</td></tr>
-<tr><td class="taglistodd"><span class="taglistlink"><a class="jump" href="#onAskStartConfirm">onAskStartConfirm</a></span></td><td class="taglistodd">Back to topCheck event when settings are changed</td></tr>
-<tr><td class="taglisteven"><span class="taglistlink"><a class="jump" href="#onAskRecordConfirm">onAskRecordConfirm</a></span></td><td class="taglisteven">Go back to previous pageConfirm event when settings are changed</td></tr>
-<tr><td class="taglistodd"><span class="taglistlink"><a class="jump" href="#onAskCloseConfirm">onAskCloseConfirm</a></span></td><td class="taglistodd">Event when the settings to confirm termination are changed</td></tr>
-<tr><td class="taglisteven"><span class="taglistlink"><a class="jump" href="#onAskSaveConfirm">onAskSaveConfirm</a></span></td><td class="taglisteven">Event when the setting to confirm save data overwriting is changed</td></tr>
+<tr><td class="taglistodd"><span class="taglistlink"><a class="jump" href="#onAskStartConfirm">onAskStartConfirm</a></span></td><td class="taglistodd">Event when returning to the start is confirmed or canceled</td></tr>
+<tr><td class="taglisteven"><span class="taglistlink"><a class="jump" href="#onAskRecordConfirm">onAskRecordConfirm</a></span></td><td class="taglisteven">Event when returning to the previous position is confirmed or canceled</td></tr>
+<tr><td class="taglistodd"><span class="taglistlink"><a class="jump" href="#onAskCloseConfirm">onAskCloseConfirm</a></span></td><td class="taglistodd">Event when closing is confirmed or canceled</td></tr>
+<tr><td class="taglisteven"><span class="taglistlink"><a class="jump" href="#onAskSaveConfirm">onAskSaveConfirm</a></span></td><td class="taglisteven">Event when save data overwriting is confirmed or canceled</td></tr>
+<tr><td class="taglistodd"><span class="taglistlink"><a class="jump" href="#onAskEraseBookmarkConfirm">onAskEraseBookmarkConfirm</a></span></td><td class="taglistodd">Event when save data deletion is confirmed or canceled</td></tr>
 <tr><td class="taglistodd"><span class="taglistlink"><a class="jump" href="#onSaveEnabled">onSaveEnabled</a></span></td><td class="taglistodd">Event when saving becomes possible</td></tr>
 <tr><td class="taglisteven"><span class="taglistlink"><a class="jump" href="#onSaveDisabled">onSaveDisabled</a></span></td><td class="taglisteven">Event when saving becomes impossible</td></tr>
 <tr><td class="taglistodd"><span class="taglistlink"><a class="jump" href="#onShowTitle">onShowTitle</a></span></td><td class="taglistodd">Event when title screen is displayed</td></tr>
@@ -502,36 +503,48 @@ config.low : Character display speed when slow.<br /></td></tr>
 </div>
 
 
-<h1><a name="onAskStartConfirm" id="onAskStartConfirm" class="targanchor"><span class="b">onAskStartConfirm(confirm)</span></a></h1>
+<h1><a name="onAskStartConfirm" id="onAskStartConfirm" class="targanchor"><span class="b">onAskStartConfirm(confirm, canceled)</span></a></h1>
 <div class="para"><div><table class="tagparams" frame="box" rules="all" summary="onAskStartConfirm"><thead><tr><td>argument</td><td>description</td></tr></thead><tbody>
-<tr><td class="tagattribalias">confirm</td><td class="tagattribname">If true, a confirmation dialog will be displayed.<br /></td></tr>
+<tr><td class="tagattribalias">confirm</td><td class="tagattribname">True if confirmation is enabled for future operations.<br /></td></tr>
+<tr><td class="tagattribalias">canceled</td><td class="tagattribname">True if No was selected; false if Yes was selected or confirmation was skipped.<br /></td></tr>
 </tbody></table>
-<div class="tagremarks">Called when the setting to confirm or not is changed.<br />
+<div class="tagremarks">Called after the confirmation response or when the operation proceeds without a dialog.<br />
 </div>
 </div></div>
 
-<h1><a name="onAskRecordConfirm" id="onAskRecordConfirm" class="targanchor"><span class="b">onAskRecordConfirm(confirm)</span></a></h1>
+<h1><a name="onAskRecordConfirm" id="onAskRecordConfirm" class="targanchor"><span class="b">onAskRecordConfirm(confirm, canceled)</span></a></h1>
 <div class="para"><div><table class="tagparams" frame="box" rules="all" summary="onAskRecordConfirm"><thead><tr><td>argument</td><td>description</td></tr></thead><tbody>
-<tr><td class="tagattribalias">confirm</td><td class="tagattribname">If true, a confirmation dialog will be displayed.<br /></td></tr>
+<tr><td class="tagattribalias">confirm</td><td class="tagattribname">True if confirmation is enabled for future operations.<br /></td></tr>
+<tr><td class="tagattribalias">canceled</td><td class="tagattribname">True if No was selected; false if Yes was selected or confirmation was skipped.<br /></td></tr>
 </tbody></table>
-<div class="tagremarks">Called when the setting to confirm or not is changed.<br />
+<div class="tagremarks">Called after the confirmation response or when the operation proceeds without a dialog.<br />
 </div>
 </div></div>
 
-<h1><a name="onAskCloseConfirm" id="onAskCloseConfirm" class="targanchor"><span class="b">onAskCloseConfirm(confirm)</span></a></h1>
+<h1><a name="onAskCloseConfirm" id="onAskCloseConfirm" class="targanchor"><span class="b">onAskCloseConfirm(confirm, canceled)</span></a></h1>
 <div class="para"><div><table class="tagparams" frame="box" rules="all" summary="onAskCloseConfirm"><thead><tr><td>argument</td><td>description</td></tr></thead><tbody>
-<tr><td class="tagattribalias">confirm</td><td class="tagattribname">If true, a confirmation dialog will be displayed.<br /></td></tr>
-<tr><td class="tagattribalias">canceled</td><td class="tagattribname">If true, the confirmation dialog was canceled.<br /></td></tr>
+<tr><td class="tagattribalias">confirm</td><td class="tagattribname">True if confirmation is enabled for future operations.<br /></td></tr>
+<tr><td class="tagattribalias">canceled</td><td class="tagattribname">True if No was selected; false if Yes was selected.<br /></td></tr>
 </tbody></table>
-<div class="tagremarks">Called when the setting to confirm or not is changed.<br />
+<div class="tagremarks">Called after the confirmation response.<br />
 </div>
 </div></div>
 
-<h1><a name="onAskSaveConfirm" id="onAskSaveConfirm" class="targanchor"><span class="b">onAskSaveConfirm(confirm)</span></a></h1>
+<h1><a name="onAskSaveConfirm" id="onAskSaveConfirm" class="targanchor"><span class="b">onAskSaveConfirm(confirm, canceled)</span></a></h1>
 <div class="para"><div><table class="tagparams" frame="box" rules="all" summary="onAskSaveConfirm"><thead><tr><td>argument</td><td>description</td></tr></thead><tbody>
-<tr><td class="tagattribalias">confirm</td><td class="tagattribname">If true, a confirmation dialog will be displayed.<br /></td></tr>
+<tr><td class="tagattribalias">confirm</td><td class="tagattribname">True if confirmation is enabled for future operations.<br /></td></tr>
+<tr><td class="tagattribalias">canceled</td><td class="tagattribname">True if No was selected; false if Yes was selected or confirmation was skipped.<br /></td></tr>
 </tbody></table>
-<div class="tagremarks">Called when the setting to confirm or not is changed.<br />
+<div class="tagremarks">Called after the confirmation response or when overwriting proceeds without a dialog. This does not indicate whether saving succeeded.<br />
+</div>
+</div></div>
+
+<h1><a name="onAskEraseBookmarkConfirm" id="onAskEraseBookmarkConfirm" class="targanchor"><span class="b">onAskEraseBookmarkConfirm(confirm, canceled)</span></a></h1>
+<div class="para"><div><table class="tagparams" frame="box" rules="all" summary="onAskEraseBookmarkConfirm"><thead><tr><td>argument</td><td>description</td></tr></thead><tbody>
+<tr><td class="tagattribalias">confirm</td><td class="tagattribname">True if confirmation is enabled for future operations.<br /></td></tr>
+<tr><td class="tagattribalias">canceled</td><td class="tagattribname">True if No was selected; false if Yes was selected or confirmation was skipped.<br /></td></tr>
+</tbody></table>
+<div class="tagremarks">Called after deletion or when deletion is canceled. No event is sent if the save slot is not enabled.<br />
 </div>
 </div></div>
 

@@ -183,10 +183,11 @@ class Sample extends GModule<br />
 <tr><td class="taglisteven"><span class="taglistlink"><a class="jump" href="#onReadingMessageSpeedConfigChanged">onReadingMessageSpeedConfigChanged</a></span></td><td class="taglisteven">既読メッセージ速度が変更された時のイベント</td></tr>
 <tr><td class="taglistodd"><span class="taglistlink"><a class="jump" href="#onPlayMemory">onPlayMemory</a></span></td><td class="taglistodd">回想が再生された時のイベント</td></tr>
 <tr><td class="taglisteven"><span class="taglistlink"><a class="jump" href="#onEndMemory">onEndMemory</a></span></td><td class="taglisteven">回想の再生が終了した時のイベント</td></tr>
-<tr><td class="taglistodd"><span class="taglistlink"><a class="jump" href="#onAskStartConfirm">onAskStartConfirm</a></span></td><td class="taglistodd">最初に戻る確認する設定が変更された時のイベント</td></tr>
-<tr><td class="taglisteven"><span class="taglistlink"><a class="jump" href="#onAskRecordConfirm">onAskRecordConfirm</a></span></td><td class="taglisteven">一つ前に戻る確認する設定が変更された時のイベント</td></tr>
-<tr><td class="taglistodd"><span class="taglistlink"><a class="jump" href="#onAskCloseConfirm">onAskCloseConfirm</a></span></td><td class="taglistodd">終了確認する設定が変更された時のイベント</td></tr>
-<tr><td class="taglisteven"><span class="taglistlink"><a class="jump" href="#onAskSaveConfirm">onAskSaveConfirm</a></span></td><td class="taglisteven">セーブデータ上書き確認する設定が変更された時のイベント</td></tr>
+<tr><td class="taglistodd"><span class="taglistlink"><a class="jump" href="#onAskStartConfirm">onAskStartConfirm</a></span></td><td class="taglistodd">最初に戻る確認またはキャンセル時のイベント</td></tr>
+<tr><td class="taglisteven"><span class="taglistlink"><a class="jump" href="#onAskRecordConfirm">onAskRecordConfirm</a></span></td><td class="taglisteven">一つ前に戻る確認またはキャンセル時のイベント</td></tr>
+<tr><td class="taglistodd"><span class="taglistlink"><a class="jump" href="#onAskCloseConfirm">onAskCloseConfirm</a></span></td><td class="taglistodd">終了の確認またはキャンセル時のイベント</td></tr>
+<tr><td class="taglisteven"><span class="taglistlink"><a class="jump" href="#onAskSaveConfirm">onAskSaveConfirm</a></span></td><td class="taglisteven">セーブデータ上書きの確認またはキャンセル時のイベント</td></tr>
+<tr><td class="taglistodd"><span class="taglistlink"><a class="jump" href="#onAskEraseBookmarkConfirm">onAskEraseBookmarkConfirm</a></span></td><td class="taglistodd">セーブデータ削除の確認またはキャンセル時のイベント</td></tr>
 <tr><td class="taglistodd"><span class="taglistlink"><a class="jump" href="#onSaveEnabled">onSaveEnabled</a></span></td><td class="taglistodd">セーブ可能になった時のイベント</td></tr>
 <tr><td class="taglisteven"><span class="taglistlink"><a class="jump" href="#onSaveDisabled">onSaveDisabled</a></span></td><td class="taglisteven">セーブ不可能になった時のイベント</td></tr>
 <tr><td class="taglistodd"><span class="taglistlink"><a class="jump" href="#onShowTitle">onShowTitle</a></span></td><td class="taglistodd">タイトル画面が表示された時のイベント</td></tr>
@@ -502,36 +503,48 @@ config.low : 遅い時の文字表示速度。<br /></td></tr>
 </div>
 
 
-<h1><a name="onAskStartConfirm" id="onAskStartConfirm" class="targanchor"><span class="b">onAskStartConfirm(confirm)</span></a></h1>
+<h1><a name="onAskStartConfirm" id="onAskStartConfirm" class="targanchor"><span class="b">onAskStartConfirm(confirm, canceled)</span></a></h1>
 <div class="para"><div><table class="tagparams" frame="box" rules="all" summary="onAskStartConfirm"><thead><tr><td>引数</td><td>説明</td></tr></thead><tbody>
-<tr><td class="tagattribalias">confirm</td><td class="tagattribname">trueならば確認ダイアログを表示します。<br /></td></tr>
+<tr><td class="tagattribalias">confirm</td><td class="tagattribname">trueならば以後の確認設定が有効です。<br /></td></tr>
+<tr><td class="tagattribalias">canceled</td><td class="tagattribname">「いいえ」を選択した場合はtrue、「はい」を選択した場合または確認を省略した場合はfalseです。<br /></td></tr>
 </tbody></table>
-<div class="tagremarks">確認するしないの設定が変更された時に呼び出されます。<br />
+<div class="tagremarks">確認ダイアログの回答後、または確認を省略して処理を進める時に呼び出されます。<br />
 </div>
 </div></div>
 
-<h1><a name="onAskRecordConfirm" id="onAskRecordConfirm" class="targanchor"><span class="b">onAskRecordConfirm(confirm)</span></a></h1>
+<h1><a name="onAskRecordConfirm" id="onAskRecordConfirm" class="targanchor"><span class="b">onAskRecordConfirm(confirm, canceled)</span></a></h1>
 <div class="para"><div><table class="tagparams" frame="box" rules="all" summary="onAskRecordConfirm"><thead><tr><td>引数</td><td>説明</td></tr></thead><tbody>
-<tr><td class="tagattribalias">confirm</td><td class="tagattribname">trueならば確認ダイアログを表示します。<br /></td></tr>
+<tr><td class="tagattribalias">confirm</td><td class="tagattribname">trueならば以後の確認設定が有効です。<br /></td></tr>
+<tr><td class="tagattribalias">canceled</td><td class="tagattribname">「いいえ」を選択した場合はtrue、「はい」を選択した場合または確認を省略した場合はfalseです。<br /></td></tr>
 </tbody></table>
-<div class="tagremarks">確認するしないの設定が変更された時に呼び出されます。<br />
+<div class="tagremarks">確認ダイアログの回答後、または確認を省略して処理を進める時に呼び出されます。<br />
 </div>
 </div></div>
 
-<h1><a name="onAskCloseConfirm" id="onAskCloseConfirm" class="targanchor"><span class="b">onAskCloseConfirm(confirm)</span></a></h1>
+<h1><a name="onAskCloseConfirm" id="onAskCloseConfirm" class="targanchor"><span class="b">onAskCloseConfirm(confirm, canceled)</span></a></h1>
 <div class="para"><div><table class="tagparams" frame="box" rules="all" summary="onAskCloseConfirm"><thead><tr><td>引数</td><td>説明</td></tr></thead><tbody>
-<tr><td class="tagattribalias">confirm</td><td class="tagattribname">trueならば確認ダイアログを表示します。<br /></td></tr>
-<tr><td class="tagattribalias">canceled</td><td class="tagattribname">trueならば確認ダイアログがキャンセルされました。<br /></td></tr>
+<tr><td class="tagattribalias">confirm</td><td class="tagattribname">trueならば以後の確認設定が有効です。<br /></td></tr>
+<tr><td class="tagattribalias">canceled</td><td class="tagattribname">「いいえ」を選択した場合はtrue、「はい」を選択した場合はfalseです。<br /></td></tr>
 </tbody></table>
-<div class="tagremarks">確認するしないの設定が変更された時に呼び出されます。<br />
+<div class="tagremarks">確認ダイアログの回答後に呼び出されます。<br />
 </div>
 </div></div>
 
-<h1><a name="onAskSaveConfirm" id="onAskSaveConfirm" class="targanchor"><span class="b">onAskSaveConfirm(confirm)</span></a></h1>
+<h1><a name="onAskSaveConfirm" id="onAskSaveConfirm" class="targanchor"><span class="b">onAskSaveConfirm(confirm, canceled)</span></a></h1>
 <div class="para"><div><table class="tagparams" frame="box" rules="all" summary="onAskSaveConfirm"><thead><tr><td>引数</td><td>説明</td></tr></thead><tbody>
-<tr><td class="tagattribalias">confirm</td><td class="tagattribname">trueならば確認ダイアログを表示します。<br /></td></tr>
+<tr><td class="tagattribalias">confirm</td><td class="tagattribname">trueならば以後の確認設定が有効です。<br /></td></tr>
+<tr><td class="tagattribalias">canceled</td><td class="tagattribname">「いいえ」を選択した場合はtrue、「はい」を選択した場合または確認を省略した場合はfalseです。<br /></td></tr>
 </tbody></table>
-<div class="tagremarks">確認するしないの設定が変更された時に呼び出されます。<br />
+<div class="tagremarks">確認ダイアログの回答後、または確認を省略して処理を進める時に呼び出されます。セーブの成功を示すものではありません。<br />
+</div>
+</div></div>
+
+<h1><a name="onAskEraseBookmarkConfirm" id="onAskEraseBookmarkConfirm" class="targanchor"><span class="b">onAskEraseBookmarkConfirm(confirm, canceled)</span></a></h1>
+<div class="para"><div><table class="tagparams" frame="box" rules="all" summary="onAskEraseBookmarkConfirm"><thead><tr><td>引数</td><td>説明</td></tr></thead><tbody>
+<tr><td class="tagattribalias">confirm</td><td class="tagattribname">trueならば以後の確認設定が有効です。<br /></td></tr>
+<tr><td class="tagattribalias">canceled</td><td class="tagattribname">「いいえ」を選択した場合はtrue、「はい」を選択した場合または確認を省略した場合はfalseです。<br /></td></tr>
+</tbody></table>
+<div class="tagremarks">削除後、または削除をキャンセルした時に呼び出されます。セーブ先が有効でない場合は通知されません。<br />
 </div>
 </div></div>
 
