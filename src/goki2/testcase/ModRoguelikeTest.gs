@@ -58,6 +58,7 @@
 @roguelike_option monster_house_rate=10
 @roguelike_option go_back_target=*go_back
 @roguelike_option gameover_target=*gameover
+;@roguelike_option no_bringing_money
 @roguelike_option return_trip
 @roguelike_option shop_rate=10
 @roguelike_option not_trap_triggered=20
