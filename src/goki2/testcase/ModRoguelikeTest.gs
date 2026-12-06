@@ -442,6 +442,7 @@
 @roguelike_yesno hide
 
 @roguelike_safe center_left=400 center_top=300 width=300 height=300
+@roguelike_safe warning_left=10 warning_top=20 warning_width=290 warning_height=40
 @roguelike_safe deposit_left=50 deposit_top=80 deposit_width=200 deposit_height=40
 @roguelike_safe edit_left=50 edit_top=180 edit_width=200 edit_height=40
 @roguelike_safe payment_left=50 payment_top=230 payment_width=60 payment_height=40 payment_caption=入金
