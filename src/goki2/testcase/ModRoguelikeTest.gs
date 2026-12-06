@@ -208,11 +208,11 @@
 
 ; アイテム所持（初期化後に行う事）
 @roguelike_character id=player add_item=大きなパン bringing
-@roguelike_character id=player add_item=腹減らずの指輪 equip
+;@roguelike_character id=player add_item=腹減らずの指輪 equip
 ;@roguelike_character id=player add_item=薬草
 ;@roguelike_character id=player add_item=毒草
 ;@roguelike_character id=player add_item=倍速の草
-;@roguelike_character id=player add_item=ドラゴンキラー correction_value=2 equip
+;@roguelike_character id=player add_item=ドラゴンキラー correction_value=2 equip bringing
 ;@roguelike_character id=player add_item=鉄の盾 equip
 ;@roguelike_character id=player add_item=鑑定の巻物
 ;@roguelike_character id=player add_item=ダメージ罠設置
@@ -227,7 +227,7 @@
 ;@roguelike_character id=player add_item=鉄の矢 correction_value=10 equip
 ;@roguelike_character id=player add_item=聖域の巻物
 ;@roguelike_character id=player add_item=エニグマの紙 correction_value=5
-;@roguelike_character id=player add_item=鑑定の壺 correction_value=5
+;@roguelike_character id=player add_item=変化の壺 correction_value=5 bringing
 
 @roguelike_character id=player add_money=10000
 
@@ -429,7 +429,27 @@
 @roguelike_warehouse show
 @s
 
+; 倉庫を開かないなら金庫を開く
 *no_warehouse
+@roguelike_option message=金庫を開きますか？ !message_auto_hide
+@roguelike_yesno yes_target=*yes_safe no_target=*no_safe
+@roguelike_yesno show
+@s
+
+*yes_safe
+@roguelike_option hide_message
+@roguelike_yesno hide
+
+@roguelike_safe center_left=400 center_top=300 width=300 height=300
+@roguelike_safe deposit_left=50 deposit_top=80 deposit_width=200 deposit_height=40
+@roguelike_safe edit_left=50 edit_top=180 edit_width=200 edit_height=40
+@roguelike_safe payment_left=50 payment_top=230 payment_width=60 payment_height=40 payment_caption=入金
+@roguelike_safe withdrawal_left=120 withdrawal_top=230 withdrawal_width=60 withdrawal_height=40 withdrawal_caption=出金
+@roguelike_safe cancel_left=190 cancel_top=230 cancel_width=60 cancel_height=40 cancel_caption=キャンセル
+@roguelike_safe show
+@s
+
+*no_safe
 @roguelike_option hide_message
 @roguelike_yesno hide
 
