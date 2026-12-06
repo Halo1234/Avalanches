@@ -209,25 +209,25 @@
 
 ; アイテム所持（初期化後に行う事）
 @roguelike_character id=player add_item=大きなパン bringing
-;@roguelike_character id=player add_item=腹減らずの指輪 equip
-;@roguelike_character id=player add_item=薬草
-;@roguelike_character id=player add_item=毒草
-;@roguelike_character id=player add_item=倍速の草
+;@roguelike_character id=player add_item=腹減らずの指輪 equip bringing
+;@roguelike_character id=player add_item=薬草 bringing
+;@roguelike_character id=player add_item=毒草 bringing
+;@roguelike_character id=player add_item=倍速の草 bringing
 ;@roguelike_character id=player add_item=ドラゴンキラー correction_value=2 equip bringing
-;@roguelike_character id=player add_item=鉄の盾 equip
-;@roguelike_character id=player add_item=鑑定の巻物
-;@roguelike_character id=player add_item=ダメージ罠設置
-;@roguelike_character id=player add_item=ダンジョン脱出の巻物
-;@roguelike_character id=player add_item=混乱の杖 correction_value=10
-;@roguelike_character id=player add_item=即死の杖 correction_value=5
-;@roguelike_character id=player add_item=イオナズンの巻物
-;@roguelike_character id=player add_item=イオナズンの巻物
-;@roguelike_character id=player add_item=鑑定の巻物
-;@roguelike_character id=player add_item=毒草
-;@roguelike_character id=player add_item=罠避けの指輪
-;@roguelike_character id=player add_item=鉄の矢 correction_value=10 equip
-;@roguelike_character id=player add_item=聖域の巻物
-;@roguelike_character id=player add_item=エニグマの紙 correction_value=5
+;@roguelike_character id=player add_item=鉄の盾 equip bringing
+;@roguelike_character id=player add_item=鑑定の巻物 bringing
+;@roguelike_character id=player add_item=ダメージ罠設置 bringing
+;@roguelike_character id=player add_item=ダンジョン脱出の巻物 bringing
+;@roguelike_character id=player add_item=混乱の杖 correction_value=10 bringing
+;@roguelike_character id=player add_item=即死の杖 correction_value=5 bringing
+;@roguelike_character id=player add_item=イオナズンの巻物 bringing
+;@roguelike_character id=player add_item=イオナズンの巻物 bringing
+;@roguelike_character id=player add_item=鑑定の巻物 bringing
+;@roguelike_character id=player add_item=毒草 bringing
+;@roguelike_character id=player add_item=罠避けの指輪 bringing
+;@roguelike_character id=player add_item=鉄の矢 correction_value=10 equip bringing
+;@roguelike_character id=player add_item=聖域の巻物 bringing
+;@roguelike_character id=player add_item=エニグマの紙 correction_value=5 bringing
 ;@roguelike_character id=player add_item=変化の壺 correction_value=5 bringing
 
 @roguelike_character id=player add_money=10000
@@ -260,7 +260,7 @@
 @roguelike_option x=2 y=1 stairs_down
 @roguelike_map_event x=0 y=2 target=*2nd_room
 
-@roguelike_character id=player add_item=ドラゴンキラー correction_value=2
+@roguelike_character id=player add_item=ドラゴンキラー correction_value=2 bringing
 
 *force_store|初期部屋
 @roguelike_save
@@ -306,7 +306,7 @@
 @roguelike_option x=2 y=1 stairs_down
 @roguelike_map_event x=0 y=2 target=*2nd_room
 
-@roguelike_character id=player add_item=ドラゴンキラー correction_value=2
+@roguelike_character id=player add_item=ドラゴンキラー correction_value=2 bringing
 
 *force_store|初期部屋
 @roguelike_save
