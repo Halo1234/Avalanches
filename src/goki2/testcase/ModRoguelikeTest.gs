@@ -431,6 +431,7 @@
 
 ; 倉庫を開かないなら金庫を開く
 *no_warehouse
+@roguelike_option clear_message
 @roguelike_option message=金庫を開きますか？ !message_auto_hide
 @roguelike_yesno yes_target=*yes_safe no_target=*no_safe
 @roguelike_yesno show
