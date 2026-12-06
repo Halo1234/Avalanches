@@ -209,11 +209,11 @@
 
 ; アイテム所持（初期化後に行う事）
 @roguelike_character id=player add_item=大きなパン bringing
-;@roguelike_character id=player add_item=腹減らずの指輪 equip bringing
+@roguelike_character id=player add_item=腹減らずの指輪 equip bringing
 ;@roguelike_character id=player add_item=薬草 bringing
 ;@roguelike_character id=player add_item=毒草 bringing
 ;@roguelike_character id=player add_item=倍速の草 bringing
-;@roguelike_character id=player add_item=ドラゴンキラー correction_value=2 equip bringing
+@roguelike_character id=player add_item=ドラゴンキラー correction_value=2 equip bringing
 ;@roguelike_character id=player add_item=鉄の盾 equip bringing
 ;@roguelike_character id=player add_item=鑑定の巻物 bringing
 ;@roguelike_character id=player add_item=ダメージ罠設置 bringing
@@ -225,7 +225,7 @@
 ;@roguelike_character id=player add_item=鑑定の巻物 bringing
 ;@roguelike_character id=player add_item=毒草 bringing
 ;@roguelike_character id=player add_item=罠避けの指輪 bringing
-;@roguelike_character id=player add_item=鉄の矢 correction_value=10 equip bringing
+@roguelike_character id=player add_item=鉄の矢 correction_value=10 equip bringing
 ;@roguelike_character id=player add_item=聖域の巻物 bringing
 ;@roguelike_character id=player add_item=エニグマの紙 correction_value=5 bringing
 ;@roguelike_character id=player add_item=変化の壺 correction_value=5 bringing
