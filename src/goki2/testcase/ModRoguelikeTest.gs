@@ -3,7 +3,7 @@
 *label|
 @history enabled=false
 
-;@roguelike_option debug 
+@roguelike_option debug 
 ;@roguelike_option debug_dump_map
 @roguelike_option debug_show_enemies
 ;@roguelike_option debug_move_enemies
@@ -216,7 +216,8 @@
 @roguelike_character id=player add_item=ドラゴンキラー correction_value=2 equip bringing
 ;@roguelike_character id=player add_item=鉄の盾 equip bringing
 ;@roguelike_character id=player add_item=鑑定の巻物 bringing
-;@roguelike_character id=player add_item=ダメージ罠設置 bringing
+@roguelike_character id=player add_item=敵増殖の罠設置 bringing
+@roguelike_character id=player add_item=敵増殖の罠設置 bringing
 ;@roguelike_character id=player add_item=ダンジョン脱出の巻物 bringing
 ;@roguelike_character id=player add_item=混乱の杖 correction_value=10 bringing
 ;@roguelike_character id=player add_item=即死の杖 correction_value=5 bringing
