@@ -66,35 +66,35 @@
 @roguelike_option warning_turn=1000
 
 ; 部屋の読み込み
-@roguelike_load_room name=0 storage=initial_room001.ary initial_room
-@roguelike_load_room name=1 storage=initial_room002.ary initial_room
-@roguelike_load_room name=2 storage=room999.ary boss_room
-@roguelike_load_room name=3 storage=room_shop1.ary shop_room
-@roguelike_load_room name=4 storage=room_shop2.ary shop_room
-@roguelike_load_room name=5 storage=room001.ary
-@roguelike_load_room name=6 storage=room002.ary lower=2 upper=10
-@roguelike_load_room name=7 storage=room003.ary
-@roguelike_load_room name=8 storage=room004.ary
-@roguelike_load_room name=9 storage=room005.ary
-@roguelike_load_room name=10 storage=room006.ary lower=2 upper=10
-@roguelike_load_room name=11 storage=room007.ary lower=2 upper=10
+@roguelike_load_room name=0 storage=Roguelike_initial_room001.ary initial_room
+@roguelike_load_room name=1 storage=Roguelike_initial_room002.ary initial_room
+@roguelike_load_room name=2 storage=Roguelike_room999.ary boss_room
+@roguelike_load_room name=3 storage=Roguelike_room_shop1.ary shop_room
+@roguelike_load_room name=4 storage=Roguelike_room_shop2.ary shop_room
+@roguelike_load_room name=5 storage=Roguelike_room001.ary
+@roguelike_load_room name=6 storage=Roguelike_room002.ary lower=2 upper=10
+@roguelike_load_room name=7 storage=Roguelike_room003.ary
+@roguelike_load_room name=8 storage=Roguelike_room004.ary
+@roguelike_load_room name=9 storage=Roguelike_room005.ary
+@roguelike_load_room name=10 storage=Roguelike_room006.ary lower=2 upper=10
+@roguelike_load_room name=11 storage=Roguelike_room007.ary lower=2 upper=10
 
 ; アイテム読み込み
-@roguelike_load_items storage=items.ary
-@roguelike_load_item_type storage=itemtype.ary
-@roguelike_load_unidentified storage=unidentified.ary
+@roguelike_load_items storage=Roguelike_items.ary
+@roguelike_load_item_type storage=Roguelike_itemtype.ary
+@roguelike_load_unidentified storage=Roguelike_unidentified.ary
 
 ; 罠読み込み
 @roguelike_load_trap storage=roguelike_trap.ary
 
 ; キャラクターの読み込み（未配置のため画面には表示されない）
-@roguelike_load_character storage=プレイヤー.dic image_storage=roguelike_main_character player
-@roguelike_load_character storage=スライム.dic image_storage=roguelike_slime_character min_floor=1 max_floor=10
-@roguelike_load_character storage=ドラゴン.dic image_storage=roguelike_dragon_character min_floor=1 max_floor=30
-@roguelike_load_character storage=透明な敵.dic image_storage=roguelike_knight_character min_floor=1 max_floor=30
-@roguelike_load_character storage=店員.dic image_storage=roguelike_npc_character clerk
-@roguelike_load_character storage=ボス.dic image_storage=roguelike_boss_character boss
-@roguelike_load_character storage=案内員.dic image_storage=roguelike_npc_character npc
+@roguelike_load_character storage=Roguelike_プレイヤー.dic image_storage=roguelike_main_character player
+@roguelike_load_character storage=Roguelike_スライム.dic image_storage=roguelike_slime_character min_floor=1 max_floor=10
+@roguelike_load_character storage=Roguelike_ドラゴン.dic image_storage=roguelike_dragon_character min_floor=1 max_floor=30
+@roguelike_load_character storage=Roguelike_透明な敵.dic image_storage=roguelike_knight_character min_floor=1 max_floor=30
+@roguelike_load_character storage=Roguelike_店員.dic image_storage=roguelike_npc_character clerk
+@roguelike_load_character storage=Roguelike_ボス.dic image_storage=roguelike_boss_character boss
+@roguelike_load_character storage=Roguelike_案内員.dic image_storage=roguelike_npc_character npc
 
 ; BGM設定
 @roguelike_sound bgm_initial=maou_bgm_acoustic52 bgm_monster_house=bgm001 bgm_boss=maou_bgm_neorock83 bgm_shop=maou_bgm_piano40 bgm_steal=maou_bgm_orchestra24
@@ -211,7 +211,7 @@
 @roguelike_character id=player add_item=大きなパン bringing
 @roguelike_character id=player add_item=腹減らずの指輪 equip bringing
 ;@roguelike_character id=player add_item=薬草 bringing
-;@roguelike_character id=player add_item=毒草 bringing
+@roguelike_character id=player add_item=毒草 bringing
 ;@roguelike_character id=player add_item=倍速の草 bringing
 @roguelike_character id=player add_item=ドラゴンキラー correction_value=2 equip bringing
 ;@roguelike_character id=player add_item=鉄の盾 equip bringing
